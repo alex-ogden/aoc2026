@@ -21,7 +21,7 @@ int day1::part1() {
 int day1::part2() {
   auto lines = read_lines(filepath);
   if (!lines) {
-    std::println(stderr, "Day 1 :: Part 1 :: ERROR: read_lines({}): {}",
+    std::println(stderr, "Day 1 :: Part 2 :: ERROR: read_lines({}): {}",
                  filepath.string(), lines.error().message());
     return 1;
   }
