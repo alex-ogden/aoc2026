@@ -10,8 +10,8 @@ struct Delta {
   size_t x, y;
 };
 
-size_t checkForSquare(const day3::Coordinate &firstTree,
-                      const std::vector<std::vector<char>> &map, size_t part);
+size_t check_for_square(const day3::Coordinate &first_tree,
+                        const std::vector<std::vector<char>> &map, size_t part);
 int part1();
 int part2();
 void solve_part1(const std::vector<std::vector<char>> &map);

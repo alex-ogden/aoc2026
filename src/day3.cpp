@@ -37,104 +37,104 @@ int day3::part2() {
 }
 
 void day3::solve_part1(const std::vector<std::vector<char>> &map) {
-  struct day3::Coordinate firstTree;
-  size_t numSquares{0};
+  struct day3::Coordinate first_tree;
+  size_t num_squares{0};
 
   for (auto const &[y, line] : std::views::enumerate(map)) {
-    firstTree.y = y;
+    first_tree.y = y;
     for (auto const &[x, c] : std::views::enumerate(line)) {
-      firstTree.x = x;
+      first_tree.x = x;
 
       if (c != '#')
         continue;
-      numSquares += checkForSquare(firstTree, map, 1);
+      num_squares += check_for_square(first_tree, map, 1);
     }
   }
 
-  std::println("Day 3 :: Part 1: {}", numSquares);
+  std::println("Day 3 :: Part 1: {}", num_squares);
 }
 
 void day3::solve_part2(const std::vector<std::vector<char>> &map) {
-  struct day3::Coordinate firstTree;
-  size_t numSquares{0};
+  struct day3::Coordinate first_tree;
+  size_t num_squares{0};
 
   for (auto const &[y, line] : std::views::enumerate(map)) {
-    firstTree.y = y;
+    first_tree.y = y;
     for (auto const &[x, c] : std::views::enumerate(line)) {
-      firstTree.x = x;
+      first_tree.x = x;
 
       if (c != '#')
         continue;
-      numSquares += checkForSquare(firstTree, map, 2);
+      num_squares += check_for_square(first_tree, map, 2);
     }
   }
 
-  std::println("Day 3 :: Part 2: {}", numSquares);
+  std::println("Day 3 :: Part 2: {}", num_squares);
 }
 
 // Helper functions
-size_t day3::checkForSquare(const day3::Coordinate &firstTree,
-                            const std::vector<std::vector<char>> &map,
-                            size_t part) {
-  size_t numSquares{0};
+size_t day3::check_for_square(const day3::Coordinate &first_tree,
+                              const std::vector<std::vector<char>> &map,
+                              size_t part) {
+  size_t num_squares{0};
   // Check for the next tree
-  for (size_t x = firstTree.x + 1; x < map[firstTree.y].size(); ++x) {
+  for (size_t x = first_tree.x + 1; x < map[first_tree.y].size(); ++x) {
 
     // PART 2 ONLY: Check for rotated squares by checking the whole column for
     // each x movement
     if (part == 2) {
-      for (size_t y = firstTree.y + 1; y < map.size(); ++y) {
+      for (size_t y = first_tree.y + 1; y < map.size(); ++y) {
         // Skip non-trees
         if (map[y][x] != '#')
           continue;
 
         // If a tree is found, get it's delta from the current tree's
         // coordinates
-        struct day3::Delta directional_distance{x - firstTree.x,
-                                                y - firstTree.y};
+        struct day3::Delta directional_distance{x - first_tree.x,
+                                                y - first_tree.y};
 
-        struct Coordinate thirdTree{firstTree.x - directional_distance.y,
-                                    firstTree.y + directional_distance.x};
-        struct Coordinate fourthTree{x - directional_distance.y,
-                                     y + directional_distance.x};
+        struct Coordinate third_tree{first_tree.x - directional_distance.y,
+                                     first_tree.y + directional_distance.x};
+        struct Coordinate fourth_tree{x - directional_distance.y,
+                                      y + directional_distance.x};
         // Bounds check
-        if (thirdTree.y >= map.size() || fourthTree.y >= map.size() ||
-            thirdTree.x >= map[0].size() || fourthTree.x >= map[0].size())
+        if (third_tree.y >= map.size() || fourth_tree.y >= map.size() ||
+            third_tree.x >= map[0].size() || fourth_tree.x >= map[0].size())
           continue;
 
         // Now check for the other two trees
-        if (map[thirdTree.y][thirdTree.x] != '#')
+        if (map[third_tree.y][third_tree.x] != '#')
           continue;
-        if (map[fourthTree.y][fourthTree.x] != '#')
+        if (map[fourth_tree.y][fourth_tree.x] != '#')
           continue;
 
-        numSquares++;
+        num_squares++;
       }
     }
 
     // Now work on non-rotated trees
-    if (map[firstTree.y][x] != '#')
+    if (map[first_tree.y][x] != '#')
       continue;
 
-    size_t distance = x - firstTree.x;
+    size_t distance = x - first_tree.x;
     // Ensure we're not about to check out-of-bounds
-    if (firstTree.y + distance >= map[firstTree.y].size() ||
-        firstTree.x + distance >= map.size())
+    if (first_tree.y + distance >= map[first_tree.y].size() ||
+        first_tree.x + distance >= map.size())
       continue;
 
     // Check for other two corners of the square of trees
 
     // Skip this tree if either of the two other corners aren't also trees
-    if (map[firstTree.y + distance][firstTree.x] != '#')
+    if (map[first_tree.y + distance][first_tree.x] != '#')
       continue;
-    if (map[firstTree.y + distance][firstTree.x + distance] != '#')
+    if (map[first_tree.y + distance][first_tree.x + distance] != '#')
       continue;
 
     // If we've not skipped by now, we have a square
-    numSquares++;
+    num_squares++;
 
     // Now we have to check (for part 2) for other squares
   }
 
-  return numSquares;
+  return num_squares;
 }

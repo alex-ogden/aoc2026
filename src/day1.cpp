@@ -32,20 +32,20 @@ int day1::part2() {
 
 void day1::solve_part1(const std::vector<std::string> &lines) {
   int total{1};
-  std::map<std::string, int> numberCount;
+  std::map<std::string, int> number_count;
 
   for (const auto &line : lines) {
     if (line.empty() ||
         (!std::isdigit(static_cast<unsigned char>(line[0])) && line[0] != '-'))
       continue;
-    numberCount[line] += 1;
+    number_count[line] += 1;
   }
 
   std::vector<std::pair<std::string, int>> top_three(3);
 
-  // Store top three elements from numberCount in top_three
+  // Store top three elements from number_count in top_three
   std::partial_sort_copy(
-      numberCount.begin(), numberCount.end(), top_three.begin(),
+      number_count.begin(), number_count.end(), top_three.begin(),
       top_three.end(),
       [](const auto &a, const auto &b) { return a.second > b.second; });
 
@@ -58,20 +58,20 @@ void day1::solve_part1(const std::vector<std::string> &lines) {
 
 void day1::solve_part2(const std::vector<std::string> &lines) {
   int total{1};
-  std::map<std::string, int> numberCount;
+  std::map<std::string, int> number_count;
 
   for (const auto &line : lines) {
     if (line.empty() ||
         (!std::isdigit(static_cast<unsigned char>(line[0])) && line[0] != '-'))
       continue;
-    numberCount[line] += 1;
+    number_count[line] += 1;
   }
 
   std::vector<std::pair<std::string, int>> bottom_three(3);
 
-  // Store top three elements from numberCount in bottom_three
+  // Store top three elements from number_count in bottom_three
   std::partial_sort_copy(
-      numberCount.begin(), numberCount.end(), bottom_three.begin(),
+      number_count.begin(), number_count.end(), bottom_three.begin(),
       bottom_three.end(),
       [](const auto &a, const auto &b) { return a.second < b.second; });
 

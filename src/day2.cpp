@@ -72,17 +72,17 @@ void day2::solve_part2(std::string &program) {
 
   // Sort the program (all r's, then all v's, then all b's etc...), removing
   // each letter when we add it to the sorted string
-  std::string sortedProgram;
-  std::vector<char> sortedWaypoints = {'r', 'v', 'b', 'g', 'y', 'o'};
+  std::string sorted_program;
+  std::vector<char> sorted_waypoints = {'r', 'v', 'b', 'g', 'y', 'o'};
 
-  for (char waypoint : sortedWaypoints) {
+  for (char waypoint : sorted_waypoints) {
     if (program.empty()) {
       break;
     }
 
     size_t index;
     while ((index = program.find(waypoint)) != std::string::npos) {
-      sortedProgram += program[index];
+      sorted_program += program[index];
       program.erase(index, 1);
     }
   }
@@ -91,7 +91,7 @@ void day2::solve_part2(std::string &program) {
   int wp_index{0};
   int distance{0};
 
-  for (const char &instr : sortedProgram) {
+  for (const char &instr : sorted_program) {
     // Find the index of our target waypoint
     auto it = std::find(waypoints.begin(), waypoints.end(), instr);
     auto target_wp_index = std::distance(waypoints.begin(), it);

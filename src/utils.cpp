@@ -1,6 +1,4 @@
 #include "utils.hpp"
-#include <expected>
-#include <system_error>
 
 std::expected<std::string, std::error_code>
 read_file(const std::filesystem::path &filepath) {
@@ -40,12 +38,45 @@ read_grid(const std::filesystem::path &filepath) {
   std::vector<std::vector<char>> grid;
 
   for (std::string line; std::getline(in, line);) {
-    std::vector<char> lineVec;
+    std::vector<char> line_vec;
     for (const char c : line) {
-      lineVec.push_back(c);
+      line_vec.push_back(c);
     }
-    grid.push_back(lineVec);
+    grid.push_back(line_vec);
   }
 
   return grid;
+}
+
+std::string get_unique_chars(const std::string &input) {
+  std::string result;
+  std::unordered_set<char> seen;
+
+  for (char c : input)
+    if (seen.insert(c).second)
+      result += c;
+
+  return result;
+}
+
+std::string strip_char(const std::string &input, const char &character) {
+  std::string result;
+  for (char c : input)
+    if (c != character)
+      result += c;
+
+  return result;
+}
+
+std::string replace_char(const std::string &input, const char &target,
+                         const char &replacement) {
+  std::string result;
+  for (char c : input) {
+    if (c == target) {
+      result += replacement;
+    } else {
+      result += c;
+    }
+  }
+  return result;
 }
