@@ -13,26 +13,16 @@
 const std::filesystem::path filepath = "inputs/day3/input.txt";
 
 int day3::part1() {
-  auto map = read_grid(filepath);
-  if (!map) {
-    std::println(stderr, "Day 3 :: Part 1 :: ERROR: read_grid({}): {}",
-                 filepath.string(), map.error().message());
-    return 1;
-  }
+  auto map = utils::read_grid(filepath);
 
-  day3::solve_part1(map.value());
+  day3::solve_part1(map);
   return 0;
 }
 
 int day3::part2() {
-  auto map = read_grid(filepath);
-  if (!map) {
-    std::println(stderr, "Day 3 :: Part 1 :: ERROR: read_grid({}): {}",
-                 filepath.string(), map.error().message());
-    return 1;
-  }
+  auto map = utils::read_grid(filepath);
 
-  day3::solve_part2(map.value());
+  day3::solve_part2(map);
   return 0;
 }
 

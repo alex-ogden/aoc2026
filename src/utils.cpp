@@ -1,25 +1,31 @@
 #include "utils.hpp"
 
-std::expected<std::string, std::error_code>
-read_file(const std::filesystem::path &filepath) {
+#include <fstream>
+#include <stdexcept>
+
+namespace utils {
+
+std::string read_file(const std::filesystem::path &filepath,
+                      bool strip_newlines) {
   std::ifstream in(filepath, std::ios::binary | std::ios::ate);
   if (!in)
-    return std::unexpected(
-        std::make_error_code(std::errc::no_such_file_or_directory));
+    throw std::runtime_error("failed to open file: " + filepath.string());
 
   std::string s(static_cast<std::size_t>(in.tellg()), '\0');
   in.seekg(0);
   if (!in.read(s.data(), static_cast<std::streamsize>(s.size())))
-    return std::unexpected(std::make_error_code(std::errc::io_error));
+    throw std::runtime_error("failed to read file: " + filepath.string());
+
+  if (strip_newlines)
+    std::erase_if(s, [](char c) { return c == '\n' || c == '\r'; });
 
   return s;
 }
-std::expected<std::vector<std::string>, std::error_code>
-read_lines(const std::filesystem::path &filepath) {
+
+std::vector<std::string> read_lines(const std::filesystem::path &filepath) {
   std::ifstream in(filepath);
-  if (!in) {
-    return std::unexpected(std::error_code(errno, std::generic_category()));
-  }
+  if (!in)
+    throw std::runtime_error("failed to open file: " + filepath.string());
 
   std::vector<std::string> lines;
 
@@ -28,12 +34,10 @@ read_lines(const std::filesystem::path &filepath) {
   return lines;
 }
 
-std::expected<std::vector<std::vector<char>>, std::error_code>
-read_grid(const std::filesystem::path &filepath) {
+std::vector<std::vector<char>> read_grid(const std::filesystem::path &filepath) {
   std::ifstream in(filepath);
-  if (!in) {
-    return std::unexpected(std::error_code(errno, std::generic_category()));
-  }
+  if (!in)
+    throw std::runtime_error("failed to open file: " + filepath.string());
 
   std::vector<std::vector<char>> grid;
 
@@ -80,3 +84,5 @@ std::string replace_char(const std::string &input, const char &target,
   }
   return result;
 }
+
+} // namespace utils

@@ -7,26 +7,16 @@
 const std::filesystem::path filepath = "inputs/day1/input.txt";
 
 int day1::part1() {
-  auto lines = read_lines(filepath);
-  if (!lines) {
-    std::println(stderr, "Day 1 :: Part 1 :: ERROR: read_lines({}): {}",
-                 filepath.string(), lines.error().message());
-    return 1;
-  }
+  auto lines = utils::read_lines(filepath);
 
-  day1::solve_part1(lines.value());
+  day1::solve_part1(lines);
   return 0;
 }
 
 int day1::part2() {
-  auto lines = read_lines(filepath);
-  if (!lines) {
-    std::println(stderr, "Day 1 :: Part 2 :: ERROR: read_lines({}): {}",
-                 filepath.string(), lines.error().message());
-    return 1;
-  }
+  auto lines = utils::read_lines(filepath);
 
-  day1::solve_part2(lines.value());
+  day1::solve_part2(lines);
   return 0;
 }
 

@@ -8,38 +8,28 @@
 const std::filesystem::path filepath = "inputs/day4/input.txt";
 
 int day4::part1() {
-  auto barcodes = read_lines(filepath);
-  if (!barcodes) {
-    std::println(stderr, "Day 4 :: Part 1 :: ERROR: read_lines({}): {}",
-                 filepath.string(), barcodes.error().message());
-  }
+  auto barcodes = utils::read_lines(filepath);
 
-  day4::solve_part1(barcodes.value());
+  day4::solve_part1(barcodes);
   return 0;
 }
 
 int day4::part2() {
-  auto big_barcode = read_file(filepath);
-  if (!big_barcode) {
-    std::println(stderr, "Day 4 :: Part 1 :: ERROR: read_lines({}): {}",
-                 filepath.string(), big_barcode.error().message());
-  }
+  auto big_barcode = utils::read_file(filepath, true);
 
-  big_barcode.value() = strip_char(big_barcode.value(), '\n');
-
-  day4::solve_part2(big_barcode.value());
+  day4::solve_part2(big_barcode);
   return 0;
 }
 
 void day4::solve_part1(std::vector<std::string> &barcodes) {
-  int total_instructions{0};
+  size_t total_instructions{0};
 
   for (std::string &barcode : barcodes) {
-    int instructions;
+    size_t instructions;
     bool is_solved = false;
 
     while (!is_solved) {
-      for (int step{1}; step <= barcode.length(); ++step) {
+      for (size_t step{1}; step <= barcode.length(); ++step) {
         instructions = step;
         std::vector<std::vector<char>> grid(step);
         bool invalid = false;
@@ -72,13 +62,13 @@ void day4::solve_part1(std::vector<std::string> &barcodes) {
 }
 
 void day4::solve_part2(const std::string &big_barcode) {
-  int total_instructions{0};
+  size_t total_instructions{0};
 
-  int instructions;
+  size_t instructions;
   bool is_solved = false;
 
   while (!is_solved) {
-    for (int step{1}; step <= big_barcode.length(); ++step) {
+    for (size_t step{1}; step <= big_barcode.length(); ++step) {
       instructions = step;
       std::vector<std::vector<char>> grid(step);
       bool invalid = false;

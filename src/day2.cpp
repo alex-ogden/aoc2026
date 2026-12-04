@@ -10,26 +10,16 @@
 const std::filesystem::path filepath = "inputs/day2/input.txt";
 
 int day2::part1() {
-  auto program = read_file(filepath);
-  if (!program) {
-    std::println(stderr, "Day 2 :: Part 1 :: ERROR: read_file({}): {}",
-                 filepath.string(), program.error().message());
-    return 1;
-  }
+  auto program = utils::read_file(filepath);
 
-  day2::solve_part1(program.value());
+  day2::solve_part1(program);
   return 0;
 }
 
 int day2::part2() {
-  auto program = read_file(filepath);
-  if (!program) {
-    std::println(stderr, "Day 2 :: Part 2:: ERROR: read_file({}): {}",
-                 filepath.string(), program.error().message());
-    return 1;
-  }
+  auto program = utils::read_file(filepath);
 
-  day2::solve_part2(program.value());
+  day2::solve_part2(program);
   return 0;
 }
 
