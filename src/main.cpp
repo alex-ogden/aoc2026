@@ -2,6 +2,7 @@
 #include "day2.hpp"
 #include "day3.hpp"
 #include "day4.hpp"
+#include "day5.hpp"
 
 #include "utils.hpp"
 #include <print>
@@ -20,6 +21,8 @@ int main(void) {
   day3::part2();
   day4::part1();
   day4::part2();
+  day5::part1();
+  day5::part2();
 
   // Exit
   return 0;

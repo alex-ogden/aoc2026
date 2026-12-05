@@ -24,4 +24,5 @@ std::string strip_char(const std::string &input, const char &character);
 std::string replace_char(const std::string &input, const char &target,
                          const char &replacement);
 
+std::vector<std::string> split_on(const std::string &input, const char &delim);
 } // namespace utils

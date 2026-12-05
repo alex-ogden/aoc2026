@@ -34,7 +34,8 @@ std::vector<std::string> read_lines(const std::filesystem::path &filepath) {
   return lines;
 }
 
-std::vector<std::vector<char>> read_grid(const std::filesystem::path &filepath) {
+std::vector<std::vector<char>>
+read_grid(const std::filesystem::path &filepath) {
   std::ifstream in(filepath);
   if (!in)
     throw std::runtime_error("failed to open file: " + filepath.string());
@@ -85,4 +86,22 @@ std::string replace_char(const std::string &input, const char &target,
   return result;
 }
 
+std::vector<std::string> split_on(const std::string &input, const char &delim) {
+  std::vector<std::string> result;
+  std::string temp_holder;
+
+  for (char c : input) {
+    if (c == '\n')
+      break;
+    if (c == delim) {
+      result.push_back(temp_holder);
+      temp_holder.clear();
+    } else {
+      temp_holder.push_back(c);
+    }
+  }
+  result.push_back(temp_holder);
+
+  return result;
+}
 } // namespace utils
