@@ -3,8 +3,8 @@
 #include "day3.hpp"
 #include "day4.hpp"
 #include "day5.hpp"
+#include "day6.hpp"
 
-#include "utils.hpp"
 #include <print>
 
 int main(void) {
@@ -23,6 +23,8 @@ int main(void) {
   day4::part2();
   day5::part1();
   day5::part2();
+  day6::part1();
+  day6::part2();
 
   // Exit
   return 0;
