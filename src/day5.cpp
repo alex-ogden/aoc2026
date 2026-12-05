@@ -140,6 +140,7 @@ void day5::solve_part1(const std::string &input) {
   std::println(stdout, "Day 5 :: Part 1: {}", total);
 }
 
+// I believe this is what they call breadth-first-search (???)
 void day5::solve_part2(const std::string &input) {
   std::vector<std::string> buttons = utils::split_on(input, ' ');
 
