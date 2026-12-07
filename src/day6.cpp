@@ -32,8 +32,6 @@ void day6::solve_part1(const std::vector<std::string> &input) {
     }
   }
 
-  std::println("Num lights: {}", lights.size());
-
   // Now find all lights with less than 4 connections (edge lights) and remove
   // them
   while (lights.size() > 1) {
@@ -200,9 +198,7 @@ void day6::solve_part2(const std::vector<std::string> &input) {
     std::vector<std::string> flips{"n", "y", "x"}; // n = none
 
     for (std::string corner_id : corner_ids) {
-      std::println(stdout, "Using corner: {}", corner_id);
       for (std::string flip_axis : flips) {
-        std::println(stdout, "Using flip: {}", flip_axis);
         auto grid = build_grid(lights, corner_id, flip_axis);
         int grid_size = grid.size();
 
@@ -244,18 +240,6 @@ void day6::solve_part2(const std::vector<std::string> &input) {
         std::pair<int, int> moved_tt6 = {tt6_coords.first + diff_to_req.first,
                                          tt6_coords.second +
                                              diff_to_req.second};
-
-        std::println(stdout, "Initial values:");
-        std::println(stdout, "1: {}\n2: {}\n3: {}\n2026: {}", one_coords,
-                     two_coords, three_coords, tt6_coords);
-        std::println(stdout, "Diffs in values:");
-        std::println(stdout, "{}", diff_to_req);
-        std::println(stdout, "Transformed values / required values:");
-        std::println(stdout,
-                     "1: {}/{}\n2: {}/{}\n3: {}/{}\n2026: "
-                     "{}\n----------------------------------\n",
-                     moved_one, req_one_coords, moved_two, req_two_coords,
-                     moved_three, req_three_coords, moved_tt6);
 
         if (moved_one == req_one_coords && moved_two == req_two_coords &&
             moved_three == req_three_coords) {
